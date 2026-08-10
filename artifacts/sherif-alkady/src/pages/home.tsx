@@ -45,6 +45,10 @@ import pressImg2 from "@assets/Article_cover_2_1775312883505.png";
 import pressImg3 from "@assets/Article_cover_3_1775312883506.JPG";
 import pressImg4 from "@assets/IMG_5312_1775308319908.jpeg";
 
+/* ── Malak Koura engagement (FilFan feature) ── */
+import malakGazeImg  from "@assets/Malak_Engagement_Gaze.jpeg";
+import malakLaughImg from "@assets/Malak_Engagement_Laugh.jpeg";
+
 /* ── Additional celebrity ── */
 import celeb_amira from "@assets/Amira_Adeeb__1775312883505.JPG";
 
@@ -241,6 +245,14 @@ const igPosts = [
 /* ─── PRESS DATA (actual article cover images) ─── */
 const pressItems = [
   {
+    publication: "FilFan",
+    headline: "The official photos of Malak Koura's engagement — makeup by Sherif Alkadi",
+    url: "https://www.filfan.com/galleries/31644",
+    img: malakGazeImg,
+    objPos: "object-top",
+    date: "Aug 10, 2026",
+  },
+  {
     publication: "Hia Magazine",
     headline: "Ghada AbdelRazek rocks a bold beauty look — and Sherif shares how to recreate it",
     url: "https://www.hiamag.com/جمال/مشاهير-وجمال/1784594-غادة-عبد-الرازق-بإطلالة-جمالية-جريئة-ونصائح-لإتباع-هذا-اللوك-الشبابي",
@@ -277,6 +289,7 @@ const pressItems = [
 /* ─── CELEBRITY DATA ─── */
 const celebrities = [
   { name: "Yasmina El Abd",      img: celeb_yasmina,  role: "Actress"             },
+  { name: "Malak Koura",         img: malakLaughImg,  role: "Actress"             },
   { name: "Engy El Mokaddem",    img: celeb_engy,     role: "Presenter & Actress"  },
   { name: "Tamima Hafez",        img: celeb_tamima,   role: "TV Personality"       },
   { name: "Ghada AbdelRazek",    img: celeb_ghada,    role: "Actress"              },
@@ -669,6 +682,12 @@ export default function Home() {
                 <img src={bridalUmbrellaImg} alt="Bride and groom among the flowers, makeup by Sherif Alkadi"
                   className="w-full h-full object-cover object-top" />
               </div>
+              <a href="https://www.filfan.com/galleries/31644" target="_blank" rel="noreferrer"
+                className="absolute -bottom-2 left-0 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-pink-300/70 hover:text-pink-300 transition-colors"
+                data-testid="bridal-press-credit">
+                Malak Koura's engagement — as featured on FilFan
+                <ArrowRight className="w-3 h-3" />
+              </a>
             </motion.div>
 
             <motion.div {...fadeUp} className="flex flex-col items-start">
@@ -817,7 +836,7 @@ export default function Home() {
               style={{ background: "linear-gradient(90deg,transparent,#f9a8d4,transparent)" }} />
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {pressItems.map((item, i) => (
               <motion.a
                 key={i}
