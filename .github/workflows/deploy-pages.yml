@@ -1,0 +1,83 @@
+# Deploy the website to GitHub Pages on every push to main.
+#
+# The Vercel deployment is dead — the team is fair-use paused, so
+# sherifalkadi.com shows "This deployment is temporarily paused" and every
+# new deploy is blocked. GitHub Pages is free for public repos and deploys
+# with the workflow's own GITHUB_TOKEN, so this needs NO repository secrets.
+#
+# Live URL after the first run:
+#   https://youssifofficial-cpu.github.io/sherif-website-/
+#
+# To put sherifalkadi.com on it later: repo Settings → Pages → Custom domain
+# (that commits a CNAME file), set BASE_PATH below to "/", and point the
+# domain's DNS at GitHub Pages (A records 185.199.108.153 / .109 / .110 /
+# .111, www CNAME → youssifofficial-cpu.github.io).
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  # A newer commit supersedes an in-flight deploy rather than racing it.
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        # BASE_PATH must match where the site is served from. On the
+        # github.io project URL that is /sherif-website-/ (the repo name).
+        # Switch to "/" when a custom domain is attached.
+        run: pnpm --filter @workspace/sherif-alkady run build
+        env:
+          BASE_PATH: /sherif-website-/
+
+      - name: SPA fallback
+        # GitHub Pages has no rewrite rules; serving index.html as the 404
+        # page keeps client-side routes from hard-404ing.
+        run: cp artifacts/sherif-alkady/dist/public/index.html artifacts/sherif-alkady/dist/public/404.html
+
+      - name: Enable and configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Creates the Pages site on first run so nobody has to click
+          # through repo Settings → Pages by hand.
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: artifacts/sherif-alkady/dist/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
