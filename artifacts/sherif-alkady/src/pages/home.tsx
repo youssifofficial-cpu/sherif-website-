@@ -622,6 +622,18 @@ export default function Home() {
       {/* ── BRIDAL — the signature service ── */}
       <section id="bridal" className="relative py-28 md:py-44 px-6 md:px-12 overflow-hidden" data-testid="section-bridal"
         style={{ background: "linear-gradient(160deg,hsl(0,0%,7%) 0%,hsl(345,20%,10%) 55%,hsl(0,0%,7%) 100%)" }}>
+        {/* Ambient wedding footage — pre-blurred and downscaled in the file itself */}
+        <video
+          autoPlay loop muted playsInline
+          src={`${import.meta.env.BASE_URL}bridal-ambient.mp4`}
+          disablePictureInPicture
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ opacity: 0.35, pointerEvents: "none" }}
+        />
+        {/* Dark scrim so the content owns the section */}
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: "linear-gradient(180deg,rgba(10,7,8,0.82) 0%,rgba(10,7,8,0.62) 45%,rgba(10,7,8,0.85) 100%)" }} />
         {/* Soft rose glow */}
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: "radial-gradient(ellipse at 75% 20%,rgba(244,114,182,0.10) 0%,transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(253,164,175,0.07) 0%,transparent 50%)"
