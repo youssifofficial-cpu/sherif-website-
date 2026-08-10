@@ -20,10 +20,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Deploys by pushing the built site to a `gh-pages` branch — GitHub enables
+# Pages automatically for that branch, which matters because the workflow's
+# GITHUB_TOKEN is NOT allowed to create a Pages site via the API
+# (actions/configure-pages with `enablement: true` fails with "Resource not
+# accessible by integration"; proven in run #1).
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   # A newer commit supersedes an in-flight deploy rather than racing it.
@@ -61,23 +64,8 @@ jobs:
         # page keeps client-side routes from hard-404ing.
         run: cp artifacts/sherif-alkady/dist/public/index.html artifacts/sherif-alkady/dist/public/404.html
 
-      - name: Enable and configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          # Creates the Pages site on first run so nobody has to click
-          # through repo Settings → Pages by hand.
-          enablement: true
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: artifacts/sherif-alkady/dist/public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: artifacts/sherif-alkady/dist/public
