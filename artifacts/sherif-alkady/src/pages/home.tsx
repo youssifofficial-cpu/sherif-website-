@@ -45,9 +45,10 @@ import pressImg2 from "@assets/Article_cover_2_1775312883505.png";
 import pressImg3 from "@assets/Article_cover_3_1775312883506.JPG";
 import pressImg4 from "@assets/IMG_5312_1775308319908.jpeg";
 
-/* ── Malak Koura engagement (FilFan feature) ── */
+/* ── Malak Koura engagement (FilFan + MisrConnect features) ── */
 import malakGazeImg  from "@assets/Malak_Engagement_Gaze.jpeg";
 import malakLaughImg from "@assets/Malak_Engagement_Laugh.jpeg";
+import malakSeasideImg from "@assets/Malak_Engagement_Seaside.jpeg";
 
 /* ── Additional celebrity ── */
 import celeb_amira from "@assets/Amira_Adeeb__1775312883505.JPG";
@@ -251,6 +252,14 @@ const pressItems = [
     img: malakGazeImg,
     objPos: "object-top",
     date: "Aug 10, 2026",
+  },
+  {
+    publication: "Misr Connect",
+    headline: "Malak Koura celebrates her engagement in a private family ceremony",
+    url: "https://misrconnect.com/en/news/celebrities/malak-koura-engagement-celebration",
+    img: malakSeasideImg,
+    objPos: "object-top",
+    date: "Aug 6, 2026",
   },
   {
     publication: "Hia Magazine",
