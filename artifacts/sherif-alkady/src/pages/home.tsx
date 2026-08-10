@@ -19,13 +19,15 @@ import bridalVeilImg    from "@assets/IMG_5011_1775290559885.jpeg";
 import eventGlamGoldImg from "@assets/IMG_4991_1775290559884.jpeg";
 import naturalGlamImg   from "@assets/IMG_5013_1775290559885.jpeg";
 
-/* ── Portfolio (8 unique, none repeat services) ── */
+/* ── Bridal spotlight (moved out of portfolio so the flagship owns them) ── */
+import bridalGownImg   from "@assets/IMG_5002_1775290559884.jpeg";
+import brideBouquetImg from "@assets/IMG_5012_1775290559885.jpeg";
+
+/* ── Portfolio (unique, none repeat services or bridal) ── */
 import neonEditorialImg from "@assets/IMG_5280_1775326873289.jpeg";
 import pinkFeatherImg  from "@assets/IMG_5289_1775309845223.jpeg";
-import bridalGownImg   from "@assets/IMG_5002_1775290559884.jpeg";
 import sparkleGlamImg  from "@assets/IMG_4998_1775290559885.jpeg";
 import softGlamWavyImg from "@assets/IMG_4994_1775290559885.jpeg";
-import brideBouquetImg from "@assets/IMG_5012_1775290559885.jpeg";
 import extraEditorialImg from "@assets/Editorial_Yellow_Floral.jpeg";
 
 /* ── Instagram (6 fresh, none repeat above) ── */
@@ -393,7 +395,7 @@ export default function Home() {
           transition={{ duration: 1, delay: 1.1 }}
           className="hidden lg:flex gap-6 text-[10px] tracking-widest uppercase text-white/75"
         >
-          {[["about","Philosophy"],["sherif","Meet Sherif"],["services","Services"],["portfolio","Portfolio"],["celebrities","Celebrities"],["press","Press"],["quiz","Glam Quiz"]].map(([id,label]) => (
+          {[["about","Philosophy"],["sherif","Meet Sherif"],["bridal","Bridal"],["services","Services"],["portfolio","Portfolio"],["celebrities","Celebrities"],["press","Press"],["quiz","Glam Quiz"]].map(([id,label]) => (
             <button
               key={id} onClick={() => scrollTo(id)}
               className="relative group text-white/75 hover:text-white transition-colors duration-300"
@@ -473,7 +475,7 @@ export default function Home() {
             transition={{ duration: 1.8, delay: 1.8 }}
             className="text-[9px] md:text-[11px] uppercase mb-8 mt-1 text-white/55 font-light tracking-widest"
           >
-            Makeup Artist
+            Bridal &amp; Celebrity Makeup Artist
           </motion.p>
 
           <motion.div
@@ -483,7 +485,7 @@ export default function Home() {
             className="flex flex-col sm:flex-row gap-3"
           >
             <GlassBtn href={WHATSAPP} primary testId="hero-book">Book Now</GlassBtn>
-            <GlassBtn onClick={() => scrollTo("services")} testId="hero-services">Services</GlassBtn>
+            <GlassBtn onClick={() => scrollTo("bridal")} testId="hero-bridal">Bridal</GlassBtn>
             <GlassBtn onClick={() => scrollTo("quiz")} testId="hero-quiz">Take the Quiz</GlassBtn>
           </motion.div>
         </motion.div>
@@ -615,6 +617,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── BRIDAL — the signature service ── */}
+      <section id="bridal" className="relative py-28 md:py-44 px-6 md:px-12 overflow-hidden" data-testid="section-bridal"
+        style={{ background: "linear-gradient(160deg,hsl(0,0%,7%) 0%,hsl(345,20%,10%) 55%,hsl(0,0%,7%) 100%)" }}>
+        {/* Soft rose glow */}
+        <div className="absolute inset-0 pointer-events-none" style={{
+          backgroundImage: "radial-gradient(ellipse at 75% 20%,rgba(244,114,182,0.10) 0%,transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(253,164,175,0.07) 0%,transparent 50%)"
+        }} />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div {...fadeUp} className="text-center mb-16 md:mb-24">
+            <p className="text-[10px] uppercase tracking-[0.35em] text-pink-400 mb-3">The Signature Service</p>
+            <h2 className="font-serif text-4xl md:text-6xl text-white leading-tight">The Bridal Experience</h2>
+            <p className="font-script text-3xl md:text-4xl text-pink-300 mt-3"
+              style={{ textShadow: "0 0 40px rgba(244,114,182,0.3)" }}>
+              Your day, perfected
+            </p>
+            <div className="w-20 h-[1px] mx-auto mt-6"
+              style={{ background: "linear-gradient(90deg,transparent,#f9a8d4,transparent)" }} />
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
+            {/* Double-image editorial treatment */}
+            <motion.div {...fadeUp} className="relative pb-24">
+              <div className="relative aspect-[3/4] w-4/5 overflow-hidden">
+                <img src={bridalGownImg} alt="Bride in her gown, makeup by Sherif Alkadi"
+                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
+                <div className="absolute -right-2 -top-2 w-full h-full border border-pink-300/30 pointer-events-none" />
+              </div>
+              <div className="absolute bottom-0 right-0 aspect-[4/5] w-[52%] border-[6px] shadow-2xl overflow-hidden"
+                style={{ borderColor: "hsl(345,20%,10%)" }}>
+                <img src={brideBouquetImg} alt="Bride with her bouquet"
+                  className="w-full h-full object-cover object-top" />
+              </div>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="flex flex-col items-start">
+              <div className="space-y-5 text-white/70 leading-relaxed text-lg font-light max-w-lg">
+                <p>Your wedding day deserves more than makeup — it deserves an artist who has made it his signature. Bridal is the heart of Sherif's work: a look that is unmistakably <em className="text-pink-200">you</em>, photographed like a dream, and flawless from the first glance to the last dance.</p>
+                <p>It begins with a bridal preview — a full trial of your look, so on the day itself you feel calm, confident, and perfectly prepared, with Sherif's steady presence beside you.</p>
+              </div>
+
+              {/* What the experience includes */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-9 w-full max-w-lg">
+                {[
+                  ["Bridal Preview", "A complete trial run of your wedding look"],
+                  ["The Wedding Day", "Flawless artistry that lasts all day & night"],
+                  ["Camera-Perfect", "Designed for photographs, on screen & in person"],
+                  ["Worldwide", "Based in Egypt, travelling for weddings anywhere"],
+                ].map(([t, d]) => (
+                  <div key={t} className="border border-pink-300/20 px-5 py-4 hover:border-pink-300/50 transition-colors duration-300">
+                    <p className="text-pink-300 text-xs uppercase tracking-widest mb-1.5">{t}</p>
+                    <p className="text-white/55 text-sm font-light leading-snug">{d}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 mt-10">
+                <GlassBtn href={WHATSAPP} primary testId="bridal-book">Reserve Your Wedding Date</GlassBtn>
+                <GlassBtn onClick={() => scrollTo("portfolio")} testId="bridal-work">See the Work</GlassBtn>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVICES ── */}
       <section id="services" className="py-28 md:py-40 px-6 md:px-12 bg-card" data-testid="section-services">
         <div className="max-w-7xl mx-auto">
@@ -625,7 +691,7 @@ export default function Home() {
               style={{ background: "linear-gradient(90deg,transparent,#f9a8d4,transparent)" }} />
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            <ServiceCard title="Bridal Makeup" image={bridalCardImg} delay={0} />
+            <ServiceCard title="Bridal Makeup" image={bridalCardImg} delay={0} badge="Signature" />
             <ServiceCard title="Bridal Preview" image={bridalVeilImg} delay={0.12} />
             <ServiceCard title="Event Glam" image={eventGlamGoldImg} delay={0.24} />
             <ServiceCard title="Baddie Glam" image={naturalGlamImg} delay={0.36} />
@@ -649,11 +715,9 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 auto-rows-[280px] md:auto-rows-[360px]">
             <PortfolioImg src={neonEditorialImg} alt="Neon editorial"     pos="object-center" className="md:col-span-2 md:row-span-2" delay={0.05} />
             <PortfolioImg src={pinkFeatherImg}   alt="Pink feather glam"  pos="object-top"    delay={0.15} />
-            <PortfolioImg src={bridalGownImg}    alt="Bridal look"        pos="object-top"    delay={0.2} />
+            <PortfolioImg src={softGlamWavyImg}  alt="Soft glam waves"    pos="object-top"    delay={0.2} />
             <PortfolioImg src={sparkleGlamImg}   alt="Sparkle glam"       pos="object-top"    className="md:col-span-2" delay={0.25} />
-            <PortfolioImg src={softGlamWavyImg}  alt="Soft glam waves"    pos="object-top"    delay={0.3} />
-            <PortfolioImg src={brideBouquetImg}  alt="Bride with bouquet" pos="object-top"    delay={0.35} />
-            <PortfolioImg src={extraEditorialImg} alt="Editorial glam"     pos="object-center" delay={0.4} />
+            <PortfolioImg src={extraEditorialImg} alt="Editorial glam"     pos="object-center" delay={0.3} />
           </div>
         </div>
       </section>
@@ -976,7 +1040,7 @@ export default function Home() {
 }
 
 /* ─── SERVICE CARD ─── */
-function ServiceCard({ title, image, delay }: { title: string; image: string; delay: number }) {
+function ServiceCard({ title, image, delay, badge }: { title: string; image: string; delay: number; badge?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -986,6 +1050,12 @@ function ServiceCard({ title, image, delay }: { title: string; image: string; de
       className="group relative aspect-square overflow-hidden cursor-pointer"
       data-testid={`service-${title.toLowerCase().replace(/\s+/g,"-")}`}
     >
+      {badge && (
+        <span className="absolute top-4 left-4 z-10 text-[9px] uppercase tracking-widest text-white px-3 py-1.5"
+          style={{ background: "linear-gradient(135deg,rgba(244,114,182,0.85),rgba(225,29,72,0.75))", backdropFilter: "blur(8px)" }}>
+          {badge}
+        </span>
+      )}
       <img src={image} alt={title}
         className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
       <div className="absolute inset-0 transition-all duration-500"
