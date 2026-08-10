@@ -5,13 +5,9 @@
 # new deploy is blocked. GitHub Pages is free for public repos and deploys
 # with the workflow's own GITHUB_TOKEN, so this needs NO repository secrets.
 #
-# Live URL after the first run:
-#   https://youssifofficial-cpu.github.io/sherif-website-/
-#
-# To put sherifalkadi.com on it later: repo Settings → Pages → Custom domain
-# (that commits a CNAME file), set BASE_PATH below to "/", and point the
-# domain's DNS at GitHub Pages (A records 185.199.108.153 / .109 / .110 /
-# .111, www CNAME → youssifofficial-cpu.github.io).
+# Serves https://sherifalkadi.com — the GoDaddy A records for @ and www
+# point at GitHub Pages (185.199.108-111.153, switched 2026-08-10), and the
+# cname option below attaches the domain on every deploy.
 
 name: Deploy website
 
@@ -52,12 +48,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build site
-        # BASE_PATH must match where the site is served from. On the
-        # github.io project URL that is /sherif-website-/ (the repo name).
-        # Switch to "/" when a custom domain is attached.
+        # Served at the domain root — sherifalkadi.com points at GitHub
+        # Pages (GoDaddy A records switched 2026-08-10) and the cname below
+        # attaches the domain, so the github.io URL redirects there too.
         run: pnpm --filter @workspace/sherif-alkady run build
         env:
-          BASE_PATH: /sherif-website-/
+          BASE_PATH: /
 
       - name: SPA fallback
         # GitHub Pages has no rewrite rules; serving index.html as the 404
@@ -69,3 +65,4 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: artifacts/sherif-alkady/dist/public
+          cname: sherifalkadi.com
