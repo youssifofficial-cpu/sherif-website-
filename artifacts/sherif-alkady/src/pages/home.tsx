@@ -19,15 +19,17 @@ import bridalVeilImg    from "@assets/IMG_5011_1775290559885.jpeg";
 import eventGlamGoldImg from "@assets/IMG_4991_1775290559884.jpeg";
 import naturalGlamImg   from "@assets/IMG_5013_1775290559885.jpeg";
 
-/* ── Bridal spotlight (moved out of portfolio so the flagship owns them) ── */
-import bridalGownImg   from "@assets/IMG_5002_1775290559884.jpeg";
-import brideBouquetImg from "@assets/IMG_5012_1775290559885.jpeg";
+/* ── Bridal spotlight (real wedding — reel lives in public/bridal-reel.mp4) ── */
+import bridalUmbrellaImg from "@assets/Bridal_Umbrella_Couple.jpeg";
 
 /* ── Portfolio (unique, none repeat services or bridal) ── */
 import neonEditorialImg from "@assets/IMG_5280_1775326873289.jpeg";
 import pinkFeatherImg  from "@assets/IMG_5289_1775309845223.jpeg";
+import bridalGownImg   from "@assets/IMG_5002_1775290559884.jpeg";
 import sparkleGlamImg  from "@assets/IMG_4998_1775290559885.jpeg";
 import softGlamWavyImg from "@assets/IMG_4994_1775290559885.jpeg";
+import brideBouquetImg from "@assets/IMG_5012_1775290559885.jpeg";
+import brideOverShoulderImg from "@assets/Bridal_Over_Shoulder.jpeg";
 import extraEditorialImg from "@assets/Editorial_Yellow_Floral.jpeg";
 
 /* ── Instagram (6 fresh, none repeat above) ── */
@@ -637,16 +639,22 @@ export default function Home() {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
-            {/* Double-image editorial treatment */}
+            {/* Reel + photo editorial treatment — a real wedding, in motion */}
             <motion.div {...fadeUp} className="relative pb-24">
               <div className="relative aspect-[3/4] w-4/5 overflow-hidden">
-                <img src={bridalGownImg} alt="Bride in her gown, makeup by Sherif Alkadi"
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
+                <video
+                  autoPlay loop muted playsInline
+                  src={`${import.meta.env.BASE_URL}bridal-reel.mp4`}
+                  poster={`${import.meta.env.BASE_URL}bridal-poster.jpg`}
+                  disablePictureInPicture
+                  className="w-full h-full object-cover object-top"
+                  style={{ pointerEvents: "none" }}
+                />
                 <div className="absolute -right-2 -top-2 w-full h-full border border-pink-300/30 pointer-events-none" />
               </div>
               <div className="absolute bottom-0 right-0 aspect-[4/5] w-[52%] border-[6px] shadow-2xl overflow-hidden"
                 style={{ borderColor: "hsl(345,20%,10%)" }}>
-                <img src={brideBouquetImg} alt="Bride with her bouquet"
+                <img src={bridalUmbrellaImg} alt="Bride and groom among the flowers, makeup by Sherif Alkadi"
                   className="w-full h-full object-cover object-top" />
               </div>
             </motion.div>
@@ -715,9 +723,12 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 auto-rows-[280px] md:auto-rows-[360px]">
             <PortfolioImg src={neonEditorialImg} alt="Neon editorial"     pos="object-center" className="md:col-span-2 md:row-span-2" delay={0.05} />
             <PortfolioImg src={pinkFeatherImg}   alt="Pink feather glam"  pos="object-top"    delay={0.15} />
-            <PortfolioImg src={softGlamWavyImg}  alt="Soft glam waves"    pos="object-top"    delay={0.2} />
+            <PortfolioImg src={bridalGownImg}    alt="Bridal look"        pos="object-top"    delay={0.2} />
             <PortfolioImg src={sparkleGlamImg}   alt="Sparkle glam"       pos="object-top"    className="md:col-span-2" delay={0.25} />
-            <PortfolioImg src={extraEditorialImg} alt="Editorial glam"     pos="object-center" delay={0.3} />
+            <PortfolioImg src={brideOverShoulderImg} alt="Bride over the shoulder, glowing" pos="object-top" delay={0.3} />
+            <PortfolioImg src={softGlamWavyImg}  alt="Soft glam waves"    pos="object-top"    delay={0.35} />
+            <PortfolioImg src={brideBouquetImg}  alt="Bride with bouquet" pos="object-top"    delay={0.4} />
+            <PortfolioImg src={extraEditorialImg} alt="Editorial glam"     pos="object-center" delay={0.45} />
           </div>
         </div>
       </section>
