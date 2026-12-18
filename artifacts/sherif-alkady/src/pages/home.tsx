@@ -63,6 +63,9 @@ import celeb_lella from "@assets/IMG_5305_1775307084418.jpeg";
 import celeb_amuun from "@assets/IMG_5306_1775307084418.jpeg";
 import celeb_jowhara from "@assets/IMG_5311_1775309582120.jpeg";
 import celeb_nahed from "@assets/Nahed_El_Sebai.jpeg";
+import celeb_yara from "@assets/Yara_Elsokary.jpg";
+import celeb_reem from "@assets/Reem_Samy.jpg";
+import celeb_mai from "@assets/Mai_Kassab.jpg";
 
 const WHATSAPP = "https://wa.me/201222279195";
 const SOCIAL = {
@@ -308,6 +311,9 @@ const celebrities = [
   { name: "Jowhara",             img: celeb_jowhara,  role: "Bellydancer"          },
   { name: "Amira Adeeb",         img: celeb_amira,    role: "Actress"              },
   { name: "Nahed El Sebai",      img: celeb_nahed,    role: "Actress"              },
+  { name: "Yara Elsokary",       img: celeb_yara,     role: "Actress"              },
+  { name: "Reem Samy",           img: celeb_reem,     role: "Actress"              },
+  { name: "Mai Kassab",          img: celeb_mai,      role: "Singer & Actress"     },
 ];
 
 /* ═══════════════════════════════════════
