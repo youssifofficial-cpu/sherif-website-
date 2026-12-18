@@ -9,7 +9,6 @@ import { SiInstagram, SiFacebook, SiTiktok } from "react-icons/si";
 /* ── Core portraits & hero ── */
 import portraitImg      from "@assets/Image_(z)_1775312883505.jpg";
 import brushPortraitImg from "@assets/IMG_3121_1775340923314.jpeg";
-import aboutMirrorImg   from "@assets/IMG_5272_1775298299059.jpeg";
 
 const officialLogoUrl = `${import.meta.env.BASE_URL}sk-logo-official.png`;
 
@@ -559,13 +558,10 @@ export default function Home() {
       {/* ── PHILOSOPHY ── */}
       <section id="about" className="py-28 md:py-44 px-6 md:px-12 lg:px-24" data-testid="section-about">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 md:gap-28 items-center">
-          <motion.div {...fadeUp} className="order-2 lg:order-1 relative pb-24">
-            <div className="relative aspect-[3/4] w-4/5 ml-auto overflow-hidden">
+          <motion.div {...fadeUp} className="order-2 lg:order-1 relative">
+            <div className="relative aspect-[3/4] w-full overflow-hidden">
               <img src={portraitImg} alt="Sherif Alkadi" className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
               <div className="absolute -left-2 -top-2 w-full h-full border border-pink-200/40 pointer-events-none" />
-            </div>
-            <div className="absolute bottom-0 left-0 aspect-[4/5] w-[52%] border-[6px] border-background shadow-2xl overflow-hidden">
-              <img src={aboutMirrorImg} alt="Soft glam" className="w-full h-full object-cover object-top" />
             </div>
           </motion.div>
 
