@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="theme-color" content="#f9a8d4" />
     <title>Sherif Alkadi — Bridal &amp; Celebrity Makeup Artist</title>
     <meta name="description" content="Sherif Alkadi is one of Egypt's most sought-after bridal makeup artists. Bridal previews, wedding-day artistry and celebrity glam — based in Egypt, available worldwide." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -16,6 +17,9 @@
     <meta property="og:description" content="One of Egypt's most sought-after bridal makeup artists. Bridal previews, wedding-day artistry and celebrity glam — based in Egypt, available worldwide." />
     <meta property="og:url" content="https://sherifalkadi.com/" />
     <meta property="og:image" content="https://sherifalkadi.com/opengraph.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Sherif Alkadi — bridal and celebrity makeup artist" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
@@ -23,24 +27,60 @@
     <meta name="twitter:title" content="Sherif Alkadi — Bridal &amp; Celebrity Makeup Artist" />
     <meta name="twitter:description" content="One of Egypt's most sought-after bridal makeup artists. Bridal, wedding-day and celebrity glam — based in Egypt, available worldwide." />
     <meta name="twitter:image" content="https://sherifalkadi.com/opengraph.jpg" />
+    <meta name="twitter:image:alt" content="Sherif Alkadi — bridal and celebrity makeup artist" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sherif Alkadi",
-      "alternateName": ["Sherif Al Kady", "Sherif Alkady"],
-      "jobTitle": "Makeup Artist",
-      "description": "Bridal and celebrity makeup artist based in Egypt, available worldwide.",
-      "url": "https://sherifalkadi.com/",
-      "image": "https://sherifalkadi.com/opengraph.jpg",
-      "sameAs": [
-        "https://instagram.com/sherifalkadi",
-        "https://tiktok.com/@sherifalkadi"
-      ],
-      "knowsAbout": ["Bridal Makeup", "Celebrity Makeup", "Editorial Makeup", "Wedding Makeup"],
-      "address": { "@type": "PostalAddress", "addressCountry": "EG" }
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://sherifalkadi.com/#person",
+          "name": "Sherif Alkadi",
+          "alternateName": ["Sherif Al Kady", "Sherif Alkady"],
+          "jobTitle": "Makeup Artist",
+          "description": "Bridal and celebrity makeup artist based in Egypt, available worldwide.",
+          "url": "https://sherifalkadi.com/",
+          "image": "https://sherifalkadi.com/opengraph.jpg",
+          "telephone": "+201222279195",
+          "sameAs": [
+            "https://instagram.com/sherifalkadi",
+            "https://tiktok.com/@sherifalkadi"
+          ],
+          "knowsAbout": ["Bridal Makeup", "Celebrity Makeup", "Editorial Makeup", "Wedding Makeup"],
+          "address": { "@type": "PostalAddress", "addressCountry": "EG" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://sherifalkadi.com/#website",
+          "url": "https://sherifalkadi.com/",
+          "name": "Sherif Alkadi",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://sherifalkadi.com/#person" }
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://sherifalkadi.com/#service",
+          "name": "Sherif Alkadi — Makeup Artistry",
+          "url": "https://sherifalkadi.com/",
+          "image": "https://sherifalkadi.com/opengraph.jpg",
+          "telephone": "+201222279195",
+          "founder": { "@id": "https://sherifalkadi.com/#person" },
+          "areaServed": [{ "@type": "Country", "name": "Egypt" }, "Worldwide"],
+          "address": { "@type": "PostalAddress", "addressCountry": "EG" },
+          "sameAs": [
+            "https://instagram.com/sherifalkadi",
+            "https://tiktok.com/@sherifalkadi"
+          ],
+          "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bridal Makeup" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bridal Preview" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Event Glam" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Celebrity & Editorial Makeup" } }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -71,5 +111,27 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:0 auto;padding:2rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#1a1a1a;">
+        <h1>Sherif Alkadi — Bridal &amp; Celebrity Makeup Artist</h1>
+        <p><strong>Sherif Alkadi</strong> (also known as Sherif Al Kady) is one of Egypt's most sought-after bridal and celebrity makeup artists, based in Egypt and available worldwide. He is celebrated for flawless, timeless looks that elevate natural beauty — the effortless intersection of soft glam and striking editorial confidence.</p>
+        <h2>Services</h2>
+        <ul>
+          <li>Bridal Makeup (Signature)</li>
+          <li>Bridal Preview &amp; Pre-Wedding Trials</li>
+          <li>Event Glam</li>
+          <li>Baddie Glam, Celebrity &amp; Editorial Makeup</li>
+        </ul>
+        <h2>Celebrity &amp; Public-Figure Clients</h2>
+        <p>Yasmina El Abd, Malak Koura, Engy El Mokaddem, Tamima Hafez, Ghada AbdelRazek, Asmaa Galal, Lella Fadda, Amuun Star, Jowhara, Amira Adeeb, Nahed El Sebai, Yara Elsokary, Reem Samy, and Mai Kassab.</p>
+        <h2>Book &amp; Follow</h2>
+        <ul>
+          <li>WhatsApp: <a href="https://wa.me/201222279195">+20 122 227 9195</a></li>
+          <li>Instagram: <a href="https://instagram.com/sherifalkadi">@sherifalkadi</a></li>
+          <li>TikTok: <a href="https://tiktok.com/@sherifalkadi">@sherifalkadi</a></li>
+        </ul>
+        <p>This website requires JavaScript for the full interactive experience. Visit <a href="https://sherifalkadi.com/">sherifalkadi.com</a> to book your session.</p>
+      </main>
+    </noscript>
   </body>
 </html>
